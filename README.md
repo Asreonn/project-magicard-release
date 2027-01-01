@@ -6,6 +6,8 @@ Birinci şahıs bir büyü ve kart oyunu. Gökte yüzen yıkık bir kütüphaned
 
 *A first-person spell and card roguelike in a ruined library that floats in the sky. The game is in Turkish.*
 
+![](pictures/1_title.jpg)
+
 ## İndir ve oyna
 
 1. [Son sürümden](../../releases/latest) `Magicard.exe` dosyasını indir.
@@ -25,6 +27,10 @@ Windows "bilinmeyen yayımcı" uyarısı verirse: **Ek bilgi > Yine de çalışt
 | Tab | deste |
 | T (açılışta) | deneme alanı: her kart ve düşman açık, orada Tab büyülerini kurar |
 | ESC | menü |
+
+![](pictures/3_deck.jpg)
+
+![](pictures/5_spell.jpg)
 
 ## Emeği geçenler
 
