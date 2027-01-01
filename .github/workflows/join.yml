@@ -1,0 +1,19 @@
+name: Put the release together
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          set -e
+          gh release download v0.1.0 -p Magicard.exe -O old.exe
+          gh release download v0.1.1 -p 'part_*' -D parts
+          cat parts/part_* > patch.zst
+          zstd -d --long=31 --patch-from=old.exe patch.zst -o Magicard.exe
+          echo "18f088dade889a35e6b9367e0eafe578dc907edb8b3e5eb9ab68b2f6902a0d1d  Magicard.exe" | sha256sum -c
+          gh release upload v0.1.1 Magicard.exe --clobber
