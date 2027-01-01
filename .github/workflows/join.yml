@@ -1,0 +1,17 @@
+name: Join the uploaded parts
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          gh release download v0.1.0 -p 'part_*' -D parts
+          cat parts/part_* | zstd -d --long=27 -o Magicard.exe
+          echo "07f83ee7ad6cf003cff8950ae5e8ec1e7611c3a5ed11840c50bede7b653856db  Magicard.exe" | sha256sum -c
+          gh release upload v0.1.0 Magicard.exe --clobber
+          for p in parts/part_*; do gh release delete-asset v0.1.0 "$(basename $p)" -y; done
